@@ -1,0 +1,47 @@
+---
+import Icon from './Icon.astro'
+import { audience } from '../data/site'
+
+interface Props {
+  /** `line`: uma linha no hero escuro. `box`: quadro "Atendemos / Não atendemos" na cotação. */
+  variant?: 'line' | 'box'
+  class?: string
+}
+
+const { variant = 'line', class: className = '' } = Astro.props
+---
+
+{variant === 'line' ? (
+  <p
+    class:list={[
+      'flex items-start gap-2 font-sans text-[13px] leading-snug text-neutral-light/75',
+      className,
+    ]}
+  >
+    <Icon name="ban" class="mt-px size-4 shrink-0 text-accent-orange" />
+    {audience.short}
+  </p>
+) : (
+  <dl
+    class:list={[
+      'grid gap-3 rounded-xl border border-neutral-gray-200/70 bg-neutral-light p-4 font-sans text-[13px] leading-snug sm:grid-cols-2',
+      className,
+    ]}
+    aria-label="Para quem é o atendimento"
+  >
+    <div class="flex items-start gap-2.5">
+      <Icon name="check-circle" class="mt-px size-[18px] shrink-0 text-accent-orange" />
+      <div>
+        <dt class="font-bold text-ink">Atendemos</dt>
+        <dd class="mt-0.5 text-ink-soft">{audience.serves}</dd>
+      </div>
+    </div>
+    <div class="flex items-start gap-2.5">
+      <Icon name="ban" class="mt-px size-[18px] shrink-0 text-ink-soft" />
+      <div>
+        <dt class="font-bold text-ink">Não atendemos</dt>
+        <dd class="mt-0.5 text-ink-soft">{audience.notServed}</dd>
+      </div>
+    </div>
+  </dl>
+)}

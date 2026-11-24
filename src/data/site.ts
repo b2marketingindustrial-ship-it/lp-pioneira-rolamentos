@@ -10,3 +10,14 @@ export const site = {
 
 /** Número do WhatsApp comercial no formato internacional, só dígitos (ex.: 5511999999999). Vazio desativa o botão. */
 export const whatsapp = ''
+
+/**
+ * Para quem é o atendimento. Filtra na página quem não é público (oficina, linha
+ * automotiva, pessoa física) antes que chame no chat ou no formulário.
+ */
+export const audience = {
+  short: 'Atendimento exclusivo para indústrias. Não atendemos linha automotiva nem pessoa física.',
+  serves: 'Indústrias e empresas com manutenção de máquinas e equipamentos industriais.',
+  notServed:
+    'Linha automotiva (rolamento de roda, cubo, carro, moto ou caminhão), oficinas mecânicas e pessoa física.',
+}
