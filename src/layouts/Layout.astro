@@ -2,6 +2,8 @@
 import { getImage } from 'astro:assets'
 import heroBg from '../assets/heroBg.png'
 import logoImg from '../assets/LOGO.png'
+import '@fontsource-variable/manrope/wght.css'
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
 import '../styles/global.css'
 import { site } from '../data/site'
 
@@ -12,9 +14,15 @@ interface Props {
 
 const { title = site.title, description = site.description } = Astro.props
 
-const heroPreload640 = await getImage({ src: heroBg, width: 640, format: 'webp' })
-const heroPreload1024 = await getImage({ src: heroBg, width: 1024, format: 'webp' })
-const heroPreload1981 = await getImage({ src: heroBg, width: 1981, format: 'webp' })
+// O preload precisa pedir exatamente o arquivo que a <picture> do Hero escolhe:
+// mesmo formato (AVIF, a primeira <source>), mesmas larguras e mesmo `sizes`.
+// Se divergir, o celular baixa duas imagens e a pré-carregada não é usada.
+const heroWidths = [640, 1024, 1536, 1981]
+const heroSizes = '(min-width: 1024px) 1700px, 100vw'
+const heroPreload = await Promise.all(
+  heroWidths.map((width) => getImage({ src: heroBg, width, format: 'avif' })),
+)
+const heroSrcset = heroPreload.map((img, i) => `${img.src} ${heroWidths[i]}w`).join(', ')
 const ogLogo = await getImage({ src: logoImg, width: 512, format: 'webp' })
 ---
 
@@ -40,17 +48,13 @@ const ogLogo = await getImage({ src: logoImg, width: 512, format: 'webp' })
     <link
       rel="preload"
       as="image"
-      href={heroPreload1981.src}
-      imagesrcset={`${heroPreload640.src} 640w, ${heroPreload1024.src} 1024w, ${heroPreload1981.src} 1981w`}
-      imagesizes="100vw"
+      type="image/avif"
+      imagesrcset={heroSrcset}
+      imagesizes={heroSizes}
       fetchpriority="high"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    {/* Fonte servida junto com a LP: sem CSS bloqueante nem conexão extra com o Google. */}
+    <link rel="preload" as="font" type="font/woff2" href={manropeLatin} crossorigin />
   </head>
   <body>
     <a

@@ -3,9 +3,9 @@ export const site = {
   brandShort: 'Pioneira',
   url: '/',
   address: 'Rua Barão de Parnaíba, 191 - Centro, Campinas - SP, 13013-170',
-  title: 'Rolamentos Industriais para Manutenção e Reposição | Pioneira Rolamentos',
+  title: 'Distribuidor de Rolamentos Industriais em Campinas | Pioneira Rolamentos',
   description:
-    'Rolamentos industriais para manutenção e reposição. Envie código, foto ou medidas: a Pioneira ajuda a identificar, encontrar e especificar o rolamento, com SKF, FAG, NSK, Timken e outras marcas.',
+    'Rolamentos industriais para manutenção e reposição: de esferas, contato angular, autocompensadores, rolos cilíndricos e cônicos, axiais, inox e alta temperatura. SKF, NSK, NTN e Timken.',
 }
 
 /** Número do WhatsApp comercial no formato internacional, só dígitos (ex.: 5511999999999). Vazio desativa o botão. */

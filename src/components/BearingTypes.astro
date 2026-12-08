@@ -1,0 +1,98 @@
+---
+import Button from './Button.astro'
+import Eyebrow from './Eyebrow.astro'
+
+/* Os tipos que o comprador pesquisa pelo nome (as palavras-chave dos anúncios),
+   cada um com onde costuma ser aplicado. Fala do que a Pioneira faz (identificar,
+   encontrar, orientar), nunca de prazo de entrega ou de estoque. */
+const types = [
+  {
+    family: 'Esferas',
+    name: 'Rolamento rígido de esferas',
+    use: 'O mais usado em motores elétricos, bombas e ventiladores: alta rotação com carga radial e axial moderada.',
+  },
+  {
+    family: 'Esferas',
+    name: 'Rolamento de contato angular',
+    use: 'Carga radial e axial combinadas em fusos, bombas e compressores. Costuma ser montado aos pares.',
+  },
+  {
+    family: 'Esferas',
+    name: 'Rolamento autocompensador de esferas',
+    use: 'Duas carreiras de esferas que absorvem o desalinhamento do eixo, em transmissões e eixos longos.',
+  },
+  {
+    family: 'Rolos',
+    name: 'Rolamento de rolos cilíndricos',
+    use: 'Carga radial elevada em motores de grande porte, redutores e laminadores.',
+  },
+  {
+    family: 'Rolos',
+    name: 'Rolamento de rolos cônicos',
+    use: 'Carga radial e axial pesadas ao mesmo tempo, em redutores, caixas de engrenagens e eixos de transmissão.',
+  },
+  {
+    family: 'Rolos',
+    name: 'Rolamento autocompensador de rolos',
+    use: 'Carga pesada com desalinhamento e vibração, em britadores, peneiras vibratórias e moinhos.',
+  },
+  {
+    family: 'Rolos',
+    name: 'Rolamento axial de rolos',
+    use: 'Carga axial elevada em extrusoras, mesas giratórias e redutores verticais.',
+  },
+  {
+    family: 'Especiais',
+    name: 'Rolamento inox',
+    use: 'Para umidade, lavagem frequente e ambientes corrosivos, comuns na indústria alimentícia e química.',
+  },
+  {
+    family: 'Especiais',
+    name: 'Rolamento para alta temperatura',
+    use: 'Para fornos, estufas e secadores, com folga interna, vedação e lubrificante próprios para o calor.',
+  },
+] as const
+---
+
+<section id="tipos" class="bg-neutral-light pb-16">
+  <div class="mx-auto max-w-page px-6 lg:px-10">
+    <div class="border-t border-neutral-gray-200/40 pt-12">
+      <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end lg:gap-16">
+        <div>
+          <Eyebrow>Tipos de rolamento</Eyebrow>
+          <h2 class="mt-3 font-display text-3xl leading-tight font-extrabold text-ink sm:text-4xl">
+            Tipos de rolamento industrial que a Pioneira ajuda a encontrar
+          </h2>
+        </div>
+        <p class="font-sans text-[15px] leading-relaxed text-ink-soft">
+          Distribuidor de rolamentos industriais em Campinas, SP, com as marcas SKF, NSK, NTN,
+          Timken, IKO, BRM e Rolmax. Fornecemos o item original do fabricante e, quando ele não está
+          disponível, indicamos o equivalente técnico entre marcas.
+        </p>
+      </div>
+
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {types.map((type) => (
+          <li class="flex flex-col gap-1.5 rounded-xl border border-neutral-gray-200/70 bg-neutral-gray-100/60 px-5 py-4">
+            <span class="font-sans text-[10px] font-bold tracking-[0.16em] text-accent-orange uppercase">
+              {type.family}
+            </span>
+            <h3 class="font-display text-[15px] leading-snug font-extrabold text-ink">
+              {type.name}
+            </h3>
+            <p class="font-sans text-[13px] leading-relaxed text-ink-soft">{type.use}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="font-sans text-[15px] font-semibold text-ink">
+          Não sabe qual é o tipo? Envie o código, uma foto ou as medidas.
+        </p>
+        <Button variant="primary" class="w-full sm:w-auto">
+          Solicite sua cotação
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

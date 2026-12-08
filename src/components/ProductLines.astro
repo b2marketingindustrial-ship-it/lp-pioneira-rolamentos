@@ -25,37 +25,42 @@ const lines: readonly Line[] = [
     index: '01',
     tag: 'Esferas',
     title: 'Rolamentos de Esferas',
-    description: 'Indicados para alta rotação e cargas radiais e axiais moderadas.',
+    description: 'Para alta rotação e cargas radiais e axiais moderadas.',
     photo: esferasPhoto,
-    alt: 'Rolamento de esferas',
-    features: ['Alta rotação', 'Baixo atrito', 'Operação silenciosa'],
+    alt: 'Rolamento rígido de esferas',
+    features: ['Rígidos de esferas', 'Contato angular', 'Autocompensadores de esferas'],
   },
   {
     index: '02',
     tag: 'Rolos',
     title: 'Rolamentos de Rolos',
-    description: 'Indicados para cargas elevadas e condições operacionais severas.',
+    description: 'Para cargas elevadas, impacto, vibração e condições severas.',
     photo: rolosPhoto,
-    alt: 'Rolamento de rolos',
-    features: ['Altas cargas', 'Maior robustez', 'Impacto e vibração'],
+    alt: 'Rolamento de rolos cilíndricos',
+    features: [
+      'Rolos cilíndricos',
+      'Rolos cônicos',
+      'Autocompensadores de rolos',
+      'Axiais de rolos',
+    ],
   },
   {
     index: '03',
     tag: 'Especiais',
     title: 'Rolamentos Especiais',
-    description: 'Para aplicações que exigem configurações específicas de projeto.',
+    description: 'Para ambientes e projetos que pedem material ou folga específicos.',
     photo: especiaisPhoto,
     alt: 'Rolamento para aplicações especiais',
-    features: ['Configurações sob medida', 'Ambientes extremos', 'Itens de difícil localização'],
+    features: ['Rolamentos em aço inox', 'Para alta temperatura', 'Itens de difícil localização'],
   },
   {
     index: '04',
     tag: 'Marcas',
     title: 'Rolamentos por Marca',
-    description: 'SKF, FAG, NSK, Timken e outros fabricantes para reposição.',
+    description: 'Item original do fabricante ou equivalente técnico entre marcas.',
     photo: marcasPhoto,
-    alt: 'Caixas de produto SKF, NSK e Timken',
-    features: ['Principais fabricantes', 'Pronta disponibilidade', 'Equivalência entre marcas'],
+    alt: 'Caixas de rolamentos SKF, NSK e Timken',
+    features: ['SKF, NSK, NTN e Timken', 'IKO, BRM e Rolmax', 'Equivalência entre marcas'],
     dark: true,
   },
 ]
@@ -70,7 +75,8 @@ const lines: readonly Line[] = [
           Linhas de Rolamentos
         </h2>
         <p class="mt-3 max-w-[330px] font-sans text-[15px] leading-relaxed text-ink-soft">
-          Tipos de rolamento para cada condição de carga, rotação e ambiente de operação.
+          Rolamentos de esferas, de rolos e especiais para cada condição de carga, rotação e
+          ambiente de operação.
         </p>
       </div>
 
